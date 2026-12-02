@@ -14,9 +14,18 @@ A static, responsive web app with no build step or third-party dependencies.
 - Monday–Friday are working days except manually marked holidays and PTO. Weekend and time-off billing still counts toward targets.
 - Remaining working days include today, if eligible. Required daily pace = max(0, annual goal − total recorded hours) / remaining working days. Monthly additional targets = required daily pace × remaining working days in that month. Zero remaining days with an unmet target is shown as an undefined daily pace.
 - A monthly override replaces (not adds to) daily totals. Clearing it restores the daily totals. For a partial month update the override as more hours are billed.
-- Browser localStorage saves separate years. Backups can be exported/imported in Settings. No server, account login, synchronization, automatic holidays, or client data collection. Different browsers/devices/URLs have separate data. Clearing browser storage may erase data. Import replaces all years after confirmation.
+- Browser localStorage saves separate years. Backups can be exported/imported in Settings. No server, account login, synchronization, automatic holidays, or client data collection. Different browsers/devices have separate data; URLs on the same origin can share storage unless explicitly namespaced. Clearing browser storage may erase data. Import replaces all years after confirmation.
 
 ## Files
 - index.html: application structure
 - style.css: responsive interface
 - app.js: calendar, data persistence, calculations and controls
+
+## Development and production (v1.1.0)
+- Make changes on the production repository's `features` branch and copy them to the DEV repository's `main` branch for testing. Synchronization is manual.
+- The app detects the `Billable-Hours-Tracker-Dev` URL path, localhost or file previews. DEV has a visible orange banner, a -dev version suffix, separate icon and backup filename, and its own `billable-tracker-dev-v1` storage key. Production retains the original `billable-tracker-v1` key; no migration or reset is required.
+- DEV starts empty unless its own data exists. Do not import confidential production backups into test environments. Existing data entered in the old shared environment remains under the original production key.
+- Icons: icon.svg and icon-dev.svg for browsers; icon.png and icon-dev.png for Apple home-screen bookmarks. Previously installed bookmarks may need to be re-added to refresh the icon.
+
+## v1.2.0 DEV Firebase setup
+Publish the contents of firestore.rules in the DEV Firebase project's Firestore Rules tab. Enable email/password and authorize jwhitty27.github.io. DEV requires verified email and uses the Firebase project billable-hours-tracker-dev; production remains local-only until its own project is configured. Each account has a records subcollection with separate day, month and annual target documents. Same-record edits use last-write-wins; separate records do not overwrite each other. Import missing records only (up to 500 per transaction), with original local data retained. Offline writes are held in memory while the tab is open; do not close the page until saved. No persistent Firestore disk cache is enabled. Rules and live account flows require console and browser testing before production release.
