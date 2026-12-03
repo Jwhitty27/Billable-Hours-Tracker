@@ -32,3 +32,30 @@ Publish the contents of firestore.rules in the DEV Firebase project's Firestore 
 
 ## v1.2.1 production cloud activation
 Production and DEV now use separate Firebase projects selected by exact GitHub Pages host and repository path. Local previews use DEV only; unknown hosts are blocked. Existing local storage keys are unchanged and legacy records may be imported explicitly without overwriting cloud records. Production project: billable-hours-tracker-a48d4. Publish firestore.rules independently in both projects. Accounts are independent. Release assets and dynamic cloud module are versioned to prevent mixed-cache startup. No Firebase SDK upgrade in this release.
+
+## v1.3.0 interface refresh
+Responsive dashboard with overview, calendar and monthly plan navigation; refreshed goal cards, sign-in, account controls and dialogs. Billing calculations, Firestore rules, project selection and record format remain unchanged.
+
+## v1.3.1 layout refinements
+Billable wordmark without punctuation, scales of justice icon, account controls inside Settings, top-level sync status, and compact five-column monthly plan. Authentication, data and calculations unchanged.
+
+## v1.3.2 mobile numeric entry
+Request the decimal keypad for daily billable hours, monthly totals, and annual minimum and bonus targets; retain existing numeric validation.
+
+## v1.3.3 iPhone app experience
+Use 16px mobile input text to prevent Safari's automatic focus zoom, preserve pinch zoom, respect safe areas, and provide environment-specific standalone web app manifests. Network access remains necessary for initial account loading and cloud sync; no service worker or offline persistence added.
+
+## v1.3.4 personalized account names
+Collect given and family names on registration and store the combined name in Firebase Authentication displayName. Existing accounts can set or update their name in Settings. Sign-in remains email/password. No Firestore schema or rules changes.
+
+## v1.3.5 billing year settings
+Move the year selector into Settings, keep the active date range on the dashboard, and load the selected year's targets before saving. Cancel leaves the active year unchanged.
+
+## v1.3.6 default holidays
+Calendar-year 2027 matches the supplied Boutin Jones holiday schedule, including weekday-only Juneteenth. Other years use inferred recurring rules: nearest weekday for fixed holidays, weekday-only Juneteenth and New Year's Eve, Thanksgiving Thursday/Friday, and observed Christmas plus preceding weekday. Defaults are calculated, not persisted; explicit holiday/PTO/normal-day overrides use existing record schema. Restore default schedule removes the override. Existing entered hours are preserved. No Firestore rules changes.
+
+## v1.3.7 monthly required daily pace
+Each monthly minimum and bonus target card shows additional hours and required hours per remaining workday. Daily pace uses the unrounded proportional monthly allocation and excludes holidays, PTO and weekends. Months without remaining workdays display a dash.
+
+## v1.3.8 monthly total editing
+Saving a monthly override clears daily hour values in that month after confirmation, preserving day types and labels. Clear removes only the monthly override and resumes daily totals. Daily hour entry is disabled while an override is active; holiday/PTO editing remains available. Existing overrides are not silently migrated. Clearing an override does not recover previously deleted hours.
