@@ -65,3 +65,12 @@ Allocate the remaining annual target across months with remaining working days u
 
 ## v1.3.10 appearance
 Settings offers Light, Dark and Automatic (device system appearance). The choice applies immediately, persists in local browser storage, and is independent of billing data and authentication. Automatic reacts to OS appearance changes. Theme is applied before the stylesheet to minimize flashing. No Firebase changes.
+
+## v1.3.11 dashboard navigation
+Personalized local-time greeting (morning before noon, afternoon until 6 pm, evening thereafter), three-option daily Day Type menu, and vertical snap navigation with persistent header/tabs and a compact mobile calendar. Oversized sections remain scrollable. Default holidays remain calculated; bulk Manage days off can restore the default schedule. No billing formula or Firebase rule changes.
+
+## v1.3.12 section indicator
+Select the section occupying the largest visible area of the scroll viewport, with animation-frame updates during scrolling and final checks after snapping or resizing. Avoid relying on exact top-edge alignment.
+
+## v1.3.13 current-month overview
+Add a compact progress card below annual targets showing the actual current calendar month's billed hours (monthly override, if present, otherwise daily sum). It reads the correct billing-year record independently of calendar browsing and refreshes on renders, focus, visibility changes and a one-minute timer. No schema or billing formula changes.
